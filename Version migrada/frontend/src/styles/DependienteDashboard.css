@@ -1,0 +1,99 @@
+.dependiente-dashboard {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: flex-start;
+}
+
+.dep-sidebar {
+  width: 220px;
+  background: linear-gradient(180deg,#1b1b1b,#2a2a2a);
+  color: #fff;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+.dep-sidebar h3{margin:0 0 1rem 0}
+.dep-sidebar ul{list-style:none;padding:0;margin:0}
+.dep-sidebar li{padding:0.6rem 0;cursor:pointer;color:#ffd;opacity:0.9}
+.dep-sidebar li.active{font-weight:700;color:#fff}
+
+.dep-main{flex:1}
+.dep-content{background:#fff;padding:1.2rem;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.dep-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.dep-table{width:100%;border-collapse:collapse}
+.dep-table th,.dep-table td{padding:0.75rem 0.6rem;border-bottom:1px solid #eee;text-align:left}
+.dep-select{margin-left:0.5rem;padding:0.35rem}
+.stock-list{padding-left:1rem}
+
+/* Modal basics reuse existing modal styles if present */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1500}
+.modal-card{background:#fff;border-radius:10px;max-width:900px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);overflow:hidden}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #eee}
+.modal-body{padding:1rem}
+.modal-actions{padding:1rem;border-top:1px solid #f4f4f4;text-align:right}
+.modal-close-btn{background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+
+.dep-form label{display:block;margin-bottom:0.6rem}
+.dep-form input,.dep-form textarea{width:100%;padding:0.6rem;border-radius:6px;border:1px solid #ddd}
+
+.btn-primary{background:#2a9d8f;color:#fff;padding:0.6rem 1rem;border-radius:6px;border:0;cursor:pointer}
+.btn-secondary{background:#f0f0f0;color:#333;padding:0.4rem 0.8rem;border-radius:6px;border:0;cursor:pointer}
+.btn-link{background:none;border:0;color:#007bff;cursor:pointer;padding:0 0.4rem}
+.btn-link.danger{color:#e63946}
+
+.status-badge{padding:0.2rem 0.6rem;border-radius:14px;font-weight:700}
+.status-ENVIADO{background:#ff9800;color:#fff}
+.status-RECIBIDO{background:#4caf50;color:#fff}
+.status-CANCELADO{background:#f44336;color:#fff}
+
+@media (max-width:900px){
+  .dependiente-dashboard{flex-direction:column}
+  .dep-sidebar{width:100%;display:flex;overflow:auto}
+}
+
+/* Improve contrast for form controls when placed on dark backgrounds */
+.dep-sidebar input,
+.dep-sidebar select,
+.dep-sidebar .dep-search,
+.dep-sidebar .dep-select {
+  background: rgba(255,255,255,0.95);
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+}
+
+.dep-header input,
+.dep-header select,
+.dep-filters input,
+.dep-filters select,
+.dep-filters .dep-select,
+.dep-search,
+.dep-select {
+  background: #fff;
+  color: #111;
+  border: 1px solid #e6e6e6;
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+}
+
+.dep-sidebar input:focus,
+.dep-sidebar select:focus,
+.dep-header input:focus,
+.dep-header select:focus,
+.dep-filters input:focus,
+.dep-filters select:focus,
+.dep-filters .dep-select:focus {
+  outline: 3px solid rgba(42,157,143,0.18);
+  outline-offset: 2px;
+}
+
+/* Make dep-select class more visible */
+.dep-select {
+  background: #fff;
+  color: #111;
+  border: 1px solid #dcdcdc;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+}

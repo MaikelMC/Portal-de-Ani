@@ -1,0 +1,723 @@
+/* =================================================================
+   MYRESERVATIONS - DISEÑO COMPACTO Y OPTIMIZADO
+   ================================================================= */
+
+.my-reservations-container.container-fluid {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40px 0;
+}
+
+.reservations-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.card-header h1 {
+  color: #333;
+  font-size: 28px;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* =================================================================
+   BOTONES GLOBALES
+   ================================================================= */
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background-color: #FFA500;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #FF8C00;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Botones compactos para acciones en cards */
+.btn-compact {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.btn-compact.btn-edit {
+  background-color: #2196F3;
+  color: white;
+}
+
+.btn-compact.btn-edit:hover {
+  background-color: #0b7dda;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-compact.btn-cancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-compact.btn-cancel:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Alerts */
+.alert {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.alert .icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* =================================================================
+   FILTROS
+   ================================================================= */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.filters label {
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #FFA500;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.1);
+}
+
+/* =================================================================
+   LOADING STATE
+   ================================================================= */
+
+.loading-container {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #FFA500;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* =================================================================
+   LISTA DE RESERVACIONES - LAYOUT COMPACTO
+   ================================================================= */
+
+.reservations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Card compacta con 2 filas */
+.reservation-card-compact {
+  background: white;
+  border-left: 4px solid #FF9800;
+  border: 1px solid #e9ecef;
+  border-left: 4px solid #FF9800;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.reservation-card-compact:hover {
+  border-color: #FF8C00;
+  box-shadow: 0 4px 16px rgba(255, 140, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Fila 1: Metadata (ID | Fecha+Hora | Estado) */
+.reservation-row-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.res-meta-id {
+  font-weight: 700;
+  color: #FF9800;
+  min-width: 70px;
+}
+
+.res-meta-date {
+  color: #666;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.res-meta-status {
+  text-align: right;
+}
+
+/* Divisor sutil */
+.reservation-divider {
+  height: 1px;
+  background: linear-gradient(90deg, #FF9800 0%, rgba(255, 152, 0, 0.3) 50%, transparent 100%);
+  margin: 8px 0;
+}
+
+/* Fila 2: Contenido principal (3 columnas) */
+.reservation-row-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.2fr;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.res-col-personas,
+.res-col-cliente,
+.res-col-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Detalles compactos con iconos */
+.res-detail-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+.res-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  min-width: 20px;
+}
+
+.res-value {
+  color: #333;
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.res-value-small {
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.res-contact {
+  margin-top: 2px;
+}
+
+/* Notas compactas */
+.res-notes-compact {
+  background-color: #f8f9fa;
+  padding: 6px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+/* Badge de próxima reservación */
+.res-upcoming-badge {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+/* Acciones compactas */
+.res-actions-compact {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* Badges de estado */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.badge-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.badge-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.badge-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.badge-dark {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+/* =================================================================
+   ESTADO VACÍO
+   ================================================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* =================================================================
+   MODAL DE CANCELACIÓN
+   ================================================================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+.modal h3 {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.modal p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.modal textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 20px;
+  resize: vertical;
+}
+
+.modal textarea:focus {
+  outline: none;
+  border-color: #FFA500;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+/* =================================================================
+   RESPONSIVE - DESKTOP (≥1024px)
+   ================================================================= */
+
+@media (min-width: 1024px) {
+  .reservations-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =================================================================
+   RESPONSIVE - TABLET (768px - 1023px)
+   ================================================================= */
+
+@media (max-width: 1023px) {
+  .reservations-card {
+    padding: 30px 25px;
+    max-width: 900px;
+  }
+
+  .reservations-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card-header h1 {
+    font-size: 24px;
+  }
+
+  .reservation-row-content {
+    grid-template-columns: 0.7fr 1fr 1fr;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .res-detail-compact {
+    font-size: 0.75rem;
+  }
+
+  .res-value {
+    font-size: 0.8rem;
+  }
+
+  .res-value-small {
+    font-size: 0.7rem;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE - MOBILE (≤767px)
+   ================================================================= */
+
+@media (max-width: 767px) {
+  .my-reservations-container.container-fluid {
+    padding: 20px 0;
+  }
+
+  .reservations-card {
+    padding: 20px 15px;
+    border-radius: 10px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+  }
+
+  .card-header h1 {
+    font-size: 20px;
+    width: 100%;
+  }
+
+  .card-header .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .filters label {
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .reservations-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reservation-card-compact {
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  .reservation-row-header {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+
+  .res-meta-date {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    color: #888;
+  }
+
+  .res-meta-status {
+    text-align: left;
+  }
+
+  .reservation-divider {
+    margin: 6px 0;
+  }
+
+  .reservation-row-content {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    font-size: 0.75rem;
+  }
+
+  .res-col-personas,
+  .res-col-cliente,
+  .res-col-actions {
+    gap: 3px;
+  }
+
+  .res-detail-compact {
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+
+  .res-value {
+    font-size: 0.75rem;
+  }
+
+  .res-value-small {
+    font-size: 0.65rem;
+  }
+
+  .res-notes-compact {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .res-upcoming-badge {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+  }
+
+  .res-actions-compact {
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .btn-compact {
+    padding: 5px 10px;
+    font-size: 12px;
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  .badge {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .empty-state {
+    padding: 40px 15px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+  }
+
+  .empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .modal h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .modal p {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .modal textarea {
+    font-size: 13px;
+    padding: 10px;
+    margin-bottom: 15px;
+  }
+}
